@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ဖိတ်စာ Templates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf6ef;
+        --surface: #ffffff;
+        --ink: #2e2a24;
+        --ink-soft: #6d6455;
+        --line: #e7ddcb;
+        --accent: #a97e2f;
+        --accent-ink: #ffffff;
+        --shadow: 0 10px 30px rgba(84, 66, 30, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171512;
+          --surface: #221f1b;
+          --ink: #f0e9dc;
+          --ink-soft: #b3a893;
+          --line: #3a352c;
+          --accent: #d3ab55;
+          --accent-ink: #241c08;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Padauk", "Myanmar Text", "Noto Sans Myanmar", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      header { text-align: center; padding: 18px 6px 8px; }
+      .rule { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--accent); margin-bottom: 14px; }
+      .rule::before, .rule::after { content: ""; height: 1px; width: 64px; background: var(--accent); opacity: 0.55; }
+      .rule svg { display: block; }
+      h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: 0.01em; }
+      h1 .lat { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: 0.04em; }
+      .subtitle { margin: 12px auto 0; max-width: 560px; color: var(--ink-soft); font-size: clamp(1rem, 3.6vw, 1.12rem); }
+      .steps {
+        margin: 26px auto 4px; max-width: 640px;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
+        color: var(--ink-soft); font-size: 0.98rem;
+      }
+      .steps span b { color: var(--accent); font-family: "Cormorant Garamond", serif; font-size: 1.15em; margin-right: 4px; }
+
+      .grid {
+        margin-top: 30px;
+        display: grid; gap: 22px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+
+      /* ---------- mini invitation preview ---------- */
+      .preview { padding: 26px 22px 22px; position: relative; }
+      .preview .sheet {
+        border-radius: 6px;
+        padding: 22px 16px 18px;
+        text-align: center;
+        position: relative;
+      }
+      .preview .sheet::after {
+        content: ""; position: absolute; inset: 7px;
+        border: 1px solid currentColor; opacity: 0.35; border-radius: 3px; pointer-events: none;
+      }
+      .pv-eyebrow { font-family: "Cormorant Garamond", serif; letter-spacing: 0.32em; font-size: 0.66rem; text-transform: uppercase; opacity: 0.75; }
+      .pv-rings { margin: 10px auto 6px; display: block; }
+      .pv-names { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+      .pv-names .amp { font-style: italic; font-weight: 500; margin: 0 0.18em; }
+      .pv-date { margin-top: 8px; font-family: "Cormorant Garamond", serif; letter-spacing: 0.28em; font-size: 0.82rem; }
+      .pv-venue { margin-top: 2px; font-size: 0.8rem; opacity: 0.8; }
+      .seal {
+        position: absolute; right: 16px; bottom: -14px; width: 46px; height: 46px;
+        border-radius: 50%; display: grid; place-items: center;
+        font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 0.95rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      }
+
+      /* theme preview palettes (invitation paper stays light, like the real thing) */
+      .t-gold .preview { background: linear-gradient(160deg, #f3e3bb, #e8cf92); }
+      .t-gold .sheet { background: #fffaf0; color: #7a5a1e; }
+      .t-rose .preview { background: linear-gradient(160deg, #f9dde6, #f3c3d2); }
+      .t-rose .sheet { background: #fff7f9; color: #96506b; }
+      .t-sage .preview { background: linear-gradient(160deg, #dde7d2, #c2d4b2); }
+      .t-sage .sheet { background: #f8fbf3; color: #49603f; }
+      .t-erica .preview { background: linear-gradient(160deg, #d7e4ee, #ecd3dd); }
+      .t-erica .sheet { background: #fdfaf2; color: #51748f; }
+      .t-erica .seal { background: radial-gradient(circle at 35% 30%, #d9b45c, #a97e2f); color: #fff8e6; border: 2px solid #8a6520; }
+
+      /* ---------- card body ---------- */
+      .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .code {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.5rem; font-weight: 700; line-height: 1;
+        letter-spacing: 0.03em;
+      }
+      .t-gold .code { color: #a97e2f; }
+      .t-rose .code { color: #c05c7e; }
+      .t-sage .code { color: #5f7f52; }
+      .t-erica .code { color: #51748f; }
+      @media (prefers-color-scheme: dark) {
+        .t-gold .code { color: #d3ab55; }
+        .t-rose .code { color: #e59ab2; }
+        .t-sage .code { color: #a5c294; }
+        .t-erica .code { color: #a9c6da; }
+      }
+      .theme-name { font-size: 1.22rem; font-weight: 700; margin: 0; }
+      .theme-name .en { font-family: "Cormorant Garamond", serif; font-weight: 600; color: var(--ink-soft); font-size: 1.05rem; margin-left: 6px; }
+      .desc { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .swatches { display: flex; gap: 8px; margin-top: 2px; }
+      .swatches i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); display: block; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 12px; }
+      .btn {
+        appearance: none; border: 0; cursor: pointer; text-decoration: none;
+        font-family: inherit; font-size: 1rem; font-weight: 700;
+        min-height: 48px; padding: 10px 18px; border-radius: 12px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        flex: 1 1 150px; text-align: center;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-view { color: #fff; }
+      .t-gold .btn-view { background: #a97e2f; }
+      .t-rose .btn-view { background: #c05c7e; }
+      .t-sage .btn-view { background: #5f7f52; }
+      .t-erica .btn-view { background: #51748f; }
+      .btn-copy {
+        background: transparent; color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+      .btn-copy.copied { border-color: #5f7f52; color: #5f7f52; }
+      @media (prefers-color-scheme: dark) { .btn-copy.copied { border-color: #a5c294; color: #a5c294; } }
+
+      footer { text-align: center; margin-top: 38px; color: var(--ink-soft); font-size: 0.98rem; }
+      footer .lat { font-family: "Cormorant Garamond", serif; letter-spacing: 0.2em; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 80px);
+        background: #2e2a24; color: #fdf9f0; padding: 12px 22px; border-radius: 999px;
+        font-size: 1rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease;
+        pointer-events: none; z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { .toast { transition: none; } .btn:active { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="rule" aria-hidden="true">
+          <svg width="30" height="18" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="9" r="6.2" /><circle cx="18" cy="9" r="6.2" />
+          </svg>
+        </div>
+        <h1>ဖိတ်စာ <span class="lat">Templates</span></h1>
+        <p class="subtitle">ကြိုက်တဲ့ design ရဲ့ code ကို Min ကို ပြောပါ — အဲ့ design နဲ့ ဖိတ်စာ လုပ်ပေးမယ်။</p>
+        <div class="steps" aria-hidden="true">
+          <span><b>1</b>နမူနာ ကြည့်ပါ</span>
+          <span><b>2</b>Code ကို ကူးယူပါ</span>
+          <span><b>3</b>Min ဆီ ပို့ပေးပါ</span>
+        </div>
+      </header>
+
+      <main class="grid">
+
+        <!-- M2P-1 · Gold -->
+        <article class="card t-gold">
+          <div class="preview" aria-hidden="true">
+            <div class="sheet">
+              <div class="pv-eyebrow">The Wedding Of</div>
+              <svg class="pv-rings" width="34" height="20" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6.2"/><circle cx="18" cy="9" r="6.2"/></svg>
+              <div class="pv-names" style="font-family:'Padauk',sans-serif;font-size:1.25rem;">မောင်မောင် <span class="amp">&amp;</span> မအေး</div>
+              <div class="pv-date">14 · 02 · 2027</div>
+              <div class="pv-venue">Grand Hotel</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="code">M2P-1</div>
+            <h2 class="theme-name">ရွှေရောင် <span class="en">Gold</span></h2>
+            <p class="desc">နွေးထွေးပြီး ဂန္ထဝင်ဆန်တဲ့ ရွှေရောင် ဒီဇိုင်း — ခမ်းနားထည်ဝါတဲ့ ပွဲတွေအတွက် သင့်တော်ပါတယ်။</p>
+            <div class="swatches" aria-label="အရောင်များ">
+              <i style="background:#b98a2f"></i><i style="background:#d9a441"></i><i style="background:#f0d48a"></i><i style="background:#7a5a1e"></i><i style="background:#fff8ea"></i>
+            </div>
+            <div class="actions">
+              <a class="btn btn-view" target="_blank" rel="noopener" href="https://myanmargg205-png.github.io/wedding-invitation/#v=eyJncm9vbSI6IuGAmeGAseGArOGAhOGAuuGAmeGAseGArOGAhOGAuiIsImJyaWRlIjoi4YCZ4YCh4YCx4YC4IiwiZ3Jvb21QYXJlbnRzIjoi4YCm4YC44YCZ4YCx4YCs4YCE4YC6ICsg4YCS4YCx4YCr4YC64YCZIiwiYnJpZGVQYXJlbnRzIjoi4YCm4YC44YCW4YCxICsg4YCS4YCx4YCr4YC64YCZ4YCxIiwiZGF0ZSI6IjIwMjctMDItMTQiLCJ0aW1lU3RhcnQiOiIwOTowMCIsInRpbWVFbmQiOiIxMjowMCIsInZlbnVlIjoiR3JhbmQgSG90ZWwiLCJhZGRyZXNzIjoi4YCX4YCt4YCv4YCc4YC64YCB4YC74YCv4YCV4YC64YCh4YCx4YCs4YCE4YC64YCG4YCU4YC64YC44YCc4YCZ4YC64YC44YGKIOGAm-GAlOGAuuGAgOGAr-GAlOGAuiIsIm1hcFVybCI6IkdyYW5kIEhvdGVsIFlhbmdvbiBodHRwczovL21hcHMuZ29vZ2xlLmNvbS8_cT1HcmFuZCtIb3RlbCtZYW5nb24iLCJub3RlIjoi4YCZ4YCE4YC64YC54YCC4YCc4YCs4YCV4YC94YCy4YCe4YCt4YCv4YC3IOGAgOGAvOGAveGAm-GAseGArOGAgOGAuuGAgeGAu-GAruGAuOGAmeGAvOGAhOGAt-GAuuGAleGAseGAuOGAleGAq-GAm-GAlOGAuiDhgJzhgLHhgLjhgIXhgKzhgLjhgIXhgL3hgKwg4YCW4YCt4YCQ4YC64YCA4YC84YCs4YC44YCh4YCV4YC64YCV4YCr4YCe4YCK4YC64p2k77iPIiwiZ2lmdDFMYWJlbCI6IktiUGF5IiwiZHJlc3NOb3RlIjoi4YCh4YCW4YC84YCw4YCb4YCx4YCs4YCE4YC64YCA4YCt4YCvIOGAnuGAkOGAreGAr-GAt-GAnuGAmeGAruGAuOGAoeGAkOGAveGAgOGAuiDhgIHhgLvhgJThgLrhgJHhgKzhgLjhgJXhgLHhgLjhgJXhgKvhgJThgLHhgKzhgLoiLCJkcmVzcyI6WyIjN2ExZjJlIiwiI2IzMjYxZSIsIiNkOTRmMzAiLCIjYjk4YTJmIiwiI2YwZDQ4YSIsIiNlOWI3YzIiLCIjMmY1ZDQ2IiwiIzdkOWI3NiIsIiMzMzUyNmUiLCIjYThjM2Q5IiwiIzViM2E2ZSIsIiM4YTVhMmIiXSwic3R5bGUiOiJjYXJkIiwidGhlbWUiOiJnb2xkIn0">နမူနာ ကြည့်ရန်</a>
+              <button class="btn btn-copy" type="button" data-code="M2P-1">Code ကူးယူရန်</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M2P-2 · Rose -->
+        <article class="card t-rose">
+          <div class="preview" aria-hidden="true">
+            <div class="sheet">
+              <div class="pv-eyebrow">The Wedding Of</div>
+              <svg class="pv-rings" width="34" height="20" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6.2"/><circle cx="18" cy="9" r="6.2"/></svg>
+              <div class="pv-names" style="font-family:'Padauk',sans-serif;font-size:1.25rem;">မောင်မောင် <span class="amp">&amp;</span> မအေး</div>
+              <div class="pv-date">14 · 02 · 2027</div>
+              <div class="pv-venue">Grand Hotel</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="code">M2P-2</div>
+            <h2 class="theme-name">ပန်းရောင် <span class="en">Rose</span></h2>
+            <p class="desc">နူးညံ့သိမ်မွေ့တဲ့ ပန်းရောင် ဒီဇိုင်း — ရိုမန်တစ်ဆန်ပြီး ချစ်စရာကောင်းတဲ့ ပုံစံပါ။</p>
+            <div class="swatches" aria-label="အရောင်များ">
+              <i style="background:#c05c7e"></i><i style="background:#e59ab2"></i><i style="background:#f7d3de"></i><i style="background:#8e445c"></i><i style="background:#fff5f7"></i>
+            </div>
+            <div class="actions">
+              <a class="btn btn-view" target="_blank" rel="noopener" href="https://myanmargg205-png.github.io/wedding-invitation/#v=eyJncm9vbSI6IuGAmeGAseGArOGAhOGAuuGAmeGAseGArOGAhOGAuiIsImJyaWRlIjoi4YCZ4YCh4YCx4YC4IiwiZ3Jvb21QYXJlbnRzIjoi4YCm4YC44YCZ4YCx4YCs4YCE4YC6ICsg4YCS4YCx4YCr4YC64YCZIiwiYnJpZGVQYXJlbnRzIjoi4YCm4YC44YCW4YCxICsg4YCS4YCx4YCr4YC64YCZ4YCxIiwiZGF0ZSI6IjIwMjctMDItMTQiLCJ0aW1lU3RhcnQiOiIwOTowMCIsInRpbWVFbmQiOiIxMjowMCIsInZlbnVlIjoiR3JhbmQgSG90ZWwiLCJhZGRyZXNzIjoi4YCX4YCt4YCv4YCc4YC64YCB4YC74YCv4YCV4YC64YCh4YCx4YCs4YCE4YC64YCG4YCU4YC64YC44YCc4YCZ4YC64YC44YGKIOGAm-GAlOGAuuGAgOGAr-GAlOGAuiIsIm1hcFVybCI6IkdyYW5kIEhvdGVsIFlhbmdvbiBodHRwczovL21hcHMuZ29vZ2xlLmNvbS8_cT1HcmFuZCtIb3RlbCtZYW5nb24iLCJub3RlIjoi4YCZ4YCE4YC64YC54YCC4YCc4YCs4YCV4YC94YCy4YCe4YCt4YCv4YC3IOGAgOGAvOGAveGAm-GAseGArOGAgOGAuuGAgeGAu-GAruGAuOGAmeGAvOGAhOGAt-GAuuGAleGAseGAuOGAleGAq-GAm-GAlOGAuiDhgJzhgLHhgLjhgIXhgKzhgLjhgIXhgL3hgKwg4YCW4YCt4YCQ4YC64YCA4YC84YCs4YC44YCh4YCV4YC64YCV4YCr4YCe4YCK4YC64p2k77iPIiwiZ2lmdDFMYWJlbCI6IktiUGF5IiwiZHJlc3NOb3RlIjoi4YCh4YCW4YC84YCw4YCb4YCx4YCs4YCE4YC64YCA4YCt4YCvIOGAnuGAkOGAreGAr-GAt-GAnuGAmeGAruGAuOGAoeGAkOGAveGAgOGAuiDhgIHhgLvhgJThgLrhgJHhgKzhgLjhgJXhgLHhgLjhgJXhgKvhgJThgLHhgKzhgLoiLCJkcmVzcyI6WyIjN2ExZjJlIiwiI2IzMjYxZSIsIiNkOTRmMzAiLCIjYjk4YTJmIiwiI2YwZDQ4YSIsIiNlOWI3YzIiLCIjMmY1ZDQ2IiwiIzdkOWI3NiIsIiMzMzUyNmUiLCIjYThjM2Q5IiwiIzViM2E2ZSIsIiM4YTVhMmIiXSwic3R5bGUiOiJjYXJkIiwidGhlbWUiOiJyb3NlIn0">နမူနာ ကြည့်ရန်</a>
+              <button class="btn btn-copy" type="button" data-code="M2P-2">Code ကူးယူရန်</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M2P-3 · Sage -->
+        <article class="card t-sage">
+          <div class="preview" aria-hidden="true">
+            <div class="sheet">
+              <div class="pv-eyebrow">The Wedding Of</div>
+              <svg class="pv-rings" width="34" height="20" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6.2"/><circle cx="18" cy="9" r="6.2"/></svg>
+              <div class="pv-names" style="font-family:'Padauk',sans-serif;font-size:1.25rem;">မောင်မောင် <span class="amp">&amp;</span> မအေး</div>
+              <div class="pv-date">14 · 02 · 2027</div>
+              <div class="pv-venue">Grand Hotel</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="code">M2P-3</div>
+            <h2 class="theme-name">အစိမ်းနုရောင် <span class="en">Sage</span></h2>
+            <p class="desc">အေးချမ်းတည်ငြိမ်တဲ့ အစိမ်းနုရောင် ဒီဇိုင်း — သဘာဝဆန်ပြီး သန့်ရှင်းတဲ့ အသွင်ပါ။</p>
+            <div class="swatches" aria-label="အရောင်များ">
+              <i style="background:#5f7f52"></i><i style="background:#8fae8b"></i><i style="background:#cfdec0"></i><i style="background:#3d5240"></i><i style="background:#f4f8f0"></i>
+            </div>
+            <div class="actions">
+              <a class="btn btn-view" target="_blank" rel="noopener" href="https://myanmargg205-png.github.io/wedding-invitation/#v=eyJncm9vbSI6IuGAmeGAseGArOGAhOGAuuGAmeGAseGArOGAhOGAuiIsImJyaWRlIjoi4YCZ4YCh4YCx4YC4IiwiZ3Jvb21QYXJlbnRzIjoi4YCm4YC44YCZ4YCx4YCs4YCE4YC6ICsg4YCS4YCx4YCr4YC64YCZIiwiYnJpZGVQYXJlbnRzIjoi4YCm4YC44YCW4YCxICsg4YCS4YCx4YCr4YC64YCZ4YCxIiwiZGF0ZSI6IjIwMjctMDItMTQiLCJ0aW1lU3RhcnQiOiIwOTowMCIsInRpbWVFbmQiOiIxMjowMCIsInZlbnVlIjoiR3JhbmQgSG90ZWwiLCJhZGRyZXNzIjoi4YCX4YCt4YCv4YCc4YC64YCB4YC74YCv4YCV4YC64YCh4YCx4YCs4YCE4YC64YCG4YCU4YC64YC44YCc4YCZ4YC64YC44YGKIOGAm-GAlOGAuuGAgOGAr-GAlOGAuiIsIm1hcFVybCI6IkdyYW5kIEhvdGVsIFlhbmdvbiBodHRwczovL21hcHMuZ29vZ2xlLmNvbS8_cT1HcmFuZCtIb3RlbCtZYW5nb24iLCJub3RlIjoi4YCZ4YCE4YC64YC54YCC4YCc4YCs4YCV4YC94YCy4YCe4YCt4YCv4YC3IOGAgOGAvOGAveGAm-GAseGArOGAgOGAuuGAgeGAu-GAruGAuOGAmeGAvOGAhOGAt-GAuuGAleGAseGAuOGAleGAq-GAm-GAlOGAuiDhgJzhgLHhgLjhgIXhgKzhgLjhgIXhgL3hgKwg4YCW4YCt4YCQ4YC64YCA4YC84YCs4YC44YCh4YCV4YC64YCV4YCr4YCe4YCK4YC64p2k77iPIiwiZ2lmdDFMYWJlbCI6IktiUGF5IiwiZHJlc3NOb3RlIjoi4YCh4YCW4YC84YCw4YCb4YCx4YCs4YCE4YC64YCA4YCt4YCvIOGAnuGAkOGAreGAr-GAt-GAnuGAmeGAruGAuOGAoeGAkOGAveGAgOGAuiDhgIHhgLvhgJThgLrhgJHhgKzhgLjhgJXhgLHhgLjhgJXhgKvhgJThgLHhgKzhgLoiLCJkcmVzcyI6WyIjN2ExZjJlIiwiI2IzMjYxZSIsIiNkOTRmMzAiLCIjYjk4YTJmIiwiI2YwZDQ4YSIsIiNlOWI3YzIiLCIjMmY1ZDQ2IiwiIzdkOWI3NiIsIiMzMzUyNmUiLCIjYThjM2Q5IiwiIzViM2E2ZSIsIiM4YTVhMmIiXSwic3R5bGUiOiJjYXJkIiwidGhlbWUiOiJzYWdlIn0">နမူနာ ကြည့်ရန်</a>
+              <button class="btn btn-copy" type="button" data-code="M2P-3">Code ကူးယူရန်</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M2P-4 · Erica Elegant -->
+        <article class="card t-erica">
+          <div class="preview" aria-hidden="true">
+            <div class="sheet">
+              <div class="pv-eyebrow">The Wedding Of</div>
+              <svg class="pv-rings" width="34" height="20" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6.2"/><circle cx="18" cy="9" r="6.2"/></svg>
+              <div class="pv-names" style="font-family:'Padauk',sans-serif;font-size:1.25rem;">မောင်မောင် <span class="amp">&amp;</span> မအေး</div>
+              <div class="pv-date">14 · 02 · 2027</div>
+              <div class="pv-venue">Grand Hotel</div>
+              <div class="seal">M</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="code">M2P-4</div>
+            <h2 class="theme-name">အပြာနု + ပန်းနု + ရွှေ <span class="en">Erica Elegant</span></h2>
+            <p class="desc">စာအိတ် နဲ့ ရွှေ wax seal ပါတဲ့ elegant ဒီဇိုင်း — ဖွင့်လိုက်တာနဲ့ အထူးခြားဆုံး အတွေ့အကြုံပါ။</p>
+            <div class="swatches" aria-label="အရောင်များ">
+              <i style="background:#7d9bb3"></i><i style="background:#e6b7c8"></i><i style="background:#c9a227"></i><i style="background:#b03a6b"></i><i style="background:#f7f1e3"></i>
+            </div>
+            <div class="actions">
+              <a class="btn btn-view" target="_blank" rel="noopener" href="https://myanmargg205-png.github.io/wedding-invitation/#v=eyJncm9vbSI6IuGAmeGAseGArOGAhOGAuuGAmeGAseGArOGAhOGAuiIsImJyaWRlIjoi4YCZ4YCh4YCx4YC4IiwiZ3Jvb21QYXJlbnRzIjoi4YCm4YC44YCZ4YCx4YCs4YCE4YC6ICsg4YCS4YCx4YCr4YC64YCZIiwiYnJpZGVQYXJlbnRzIjoi4YCm4YC44YCW4YCxICsg4YCS4YCx4YCr4YC64YCZ4YCxIiwiZGF0ZSI6IjIwMjctMDItMTQiLCJ0aW1lU3RhcnQiOiIwOTowMCIsInRpbWVFbmQiOiIxMjowMCIsInZlbnVlIjoiR3JhbmQgSG90ZWwiLCJhZGRyZXNzIjoi4YCX4YCt4YCv4YCc4YC64YCB4YC74YCv4YCV4YC64YCh4YCx4YCs4YCE4YC64YCG4YCU4YC64YC44YCc4YCZ4YC64YC44YGKIOGAm-GAlOGAuuGAgOGAr-GAlOGAuiIsIm1hcFVybCI6IkdyYW5kIEhvdGVsIFlhbmdvbiBodHRwczovL21hcHMuZ29vZ2xlLmNvbS8_cT1HcmFuZCtIb3RlbCtZYW5nb24iLCJub3RlIjoi4YCZ4YCE4YC64YC54YCC4YCc4YCs4YCV4YC94YCy4YCe4YCt4YCv4YC3IOGAgOGAvOGAveGAm-GAseGArOGAgOGAuuGAgeGAu-GAruGAuOGAmeGAvOGAhOGAt-GAuuGAleGAseGAuOGAleGAq-GAm-GAlOGAuiDhgJzhgLHhgLjhgIXhgKzhgLjhgIXhgL3hgKwg4YCW4YCt4YCQ4YC64YCA4YC84YCs4YC44YCh4YCV4YC64YCV4YCr4YCe4YCK4YC64p2k77iPIiwiZ2lmdDFMYWJlbCI6IktiUGF5IiwiZHJlc3NOb3RlIjoi4YCh4YCW4YC84YCw4YCb4YCx4YCs4YCE4YC64YCA4YCt4YCvIOGAnuGAkOGAreGAr-GAt-GAnuGAmeGAruGAuOGAoeGAkOGAveGAgOGAuiDhgIHhgLvhgJThgLrhgJHhgKzhgLjhgJXhgLHhgLjhgJXhgKvhgJThgLHhgKzhgLoiLCJkcmVzcyI6WyIjN2ExZjJlIiwiI2IzMjYxZSIsIiNkOTRmMzAiLCIjYjk4YTJmIiwiI2YwZDQ4YSIsIiNlOWI3YzIiLCIjMmY1ZDQ2IiwiIzdkOWI3NiIsIiMzMzUyNmUiLCIjYThjM2Q5IiwiIzViM2E2ZSIsIiM4YTVhMmIiXSwic3R5bGUiOiJzY3JvbGwiLCJ0aGVtZSI6ImVyaWNhIn0">နမူနာ ကြည့်ရန်</a>
+              <button class="btn btn-copy" type="button" data-code="M2P-4">Code ကူးယူရန်</button>
+            </div>
+          </div>
+        </article>
+
+      </main>
+
+      <footer>
+        <p>ကြိုက်တဲ့ design ရဲ့ code ကို ကူးယူပြီး Min ဆီ ပို့ပေးပါ။<br /><span class="lat">M2P · WEDDING INVITATIONS</span></p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var timer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+        }
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+        document.querySelectorAll('.btn-copy').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-code');
+            function done(ok) {
+              if (ok) {
+                showToast(code + ' ကို ကူးယူပြီးပါပြီ');
+                var old = btn.textContent;
+                btn.textContent = 'ကူးယူပြီးပါပြီ ✓';
+                btn.classList.add('copied');
+                setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 2200);
+              } else {
+                showToast('Code: ' + code + ' — ကိုယ်တိုင် ကူးယူပေးပါ');
+              }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(fallbackCopy(code)); });
+            } else {
+              done(fallbackCopy(code));
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
